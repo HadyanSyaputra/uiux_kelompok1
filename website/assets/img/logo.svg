@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="220" height="50">
+  <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1c3f73"/><stop offset="1" stop-color="#3fb8c6"/></linearGradient></defs>
+  <path d="M4 42 L14 12 L24 36 L34 10 L42 30 L52 4" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 4 L54 3 L53 11" fill="none" stroke="#3fb8c6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="35" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" fill="#1c3f73">myway<tspan fill="#3fb8c6">.id</tspan></text>
+</svg>

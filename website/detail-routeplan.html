@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Route Plan | myway.id</title>
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="detail-routeplan">
+  <main class="container-fluid p-2">
+    <div class="mw-card">
+      <form class="row g-3 px-3 pt-3" id="filterForm">
+        <div class="col-md-4"><label class="form-label" for="fDate1">Range Date</label>
+          <div class="input-group input-group-sm"><input type="date" id="fDate1" class="form-control" aria-label="Dari"><span class="input-group-text">to</span><input type="date" id="fDate2" class="form-control" aria-label="Sampai"></div></div>
+        <div class="col-md-4"><label class="form-label" for="fGroup">Group</label><select id="fGroup" class="form-select"><option value="">All Group</option><option>Default group</option><option>SEKUNDER</option></select></div>
+        <div class="col-md-4"><label class="form-label" for="fRoute">Route</label><select id="fRoute" class="form-select"><option value="">All Route</option></select></div>
+        <div class="col-md-10 col-xl-9"><label class="form-label" for="fDevice">Device</label><input type="search" id="fDevice" class="form-control" placeholder="Cari device"></div>
+        <div class="col-auto d-flex align-items-end"><button type="submit" class="btn btn-mw-orange btn-sm px-3" aria-label="Cari"><i class="bi bi-search"></i></button></div>
+      </form>
+
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-3 border-bottom">
+        <h1 class="mw-title m-0">Route Fleet - Vehicle</h1>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button class="btn btn-mw-green btn-sm px-3" id="btnExport"><i class="bi bi-table"></i> Export</button>
+          <input type="number" min="1" value="10" class="form-control mw-size ms-2" id="pageSize" aria-label="Jumlah baris">
+          <div class="mw-pager ms-2" id="pager"></div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table mw-table">
+          <thead><tr><th>Device Name</th><th>Group</th><th>Date</th><th>Route</th><th>Trip</th><th>Status</th><th class="text-center">Actions</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="px-3 py-2 small" id="info"></div>
+    </div>
+  </main>
+
+  <!-- Detail modal -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="dTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-body p-3">
+          <button type="button" class="btn-close position-absolute end-0 top-0 m-2" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          <div class="text-center my-3"><h2 class="fs-4 fw-normal m-0" id="dTitle"></h2><div class="small" id="dCode"></div></div>
+          <div style="height:300px" class="mb-3 position-relative"><div id="routeMap"></div></div>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="mw-label">Device Name</div><div class="mb-2" id="dDevice"></div>
+              <div class="mw-label">Device Group</div><div class="mb-2" id="dGroup"></div>
+              <div class="mw-label">Start Route</div><div class="mb-2" id="dStart"></div>
+              <div class="mw-label">Finish Route</div><div class="mb-2" id="dFinish"></div>
+              <div class="mw-label">Status Route</div><div class="mb-3"><span class="badge badge-ongoing" id="dStatus">ongoing</span></div>
+              <form id="reasonForm" novalidate>
+                <textarea class="form-control mb-2" rows="4" id="reason" placeholder="Reason skip/late ..." required minlength="5"></textarea>
+                <div class="invalid-feedback mb-2">Isi alasan minimal 5 karakter.</div>
+                <button class="btn btn-mw btn-sm rounded-pill px-3" type="submit">Submit reason</button>
+              </form>
+              <div id="reasonList" class="mt-3 small"></div>
+            </div>
+            <div class="col-md-8 mt-3 mt-md-0"><div class="timeline" id="timeline"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/routeplan.js"></script>
+</body>
+</html>

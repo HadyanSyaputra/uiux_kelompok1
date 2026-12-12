@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuel Purchase | myway.id</title>
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="fuel">
+  <main class="container-fluid p-2">
+    <div class="mw-card">
+      <form class="row g-3 px-3 pt-3" id="filterForm">
+        <div class="col-md-3 col-xl-2"><label class="form-label" for="fFrom">From</label><input type="datetime-local" id="fFrom" class="form-control form-control-sm"></div>
+        <div class="col-md-3 col-xl-2"><label class="form-label" for="fTo">To</label><input type="datetime-local" id="fTo" class="form-control form-control-sm"></div>
+        <div class="col"><label class="form-label" for="fDevice">Device</label><input type="search" id="fDevice" class="form-control" placeholder="Search device"></div>
+        <div class="col-auto d-flex align-items-end"><button type="submit" class="btn btn-mw-orange btn-sm px-3" aria-label="Cari"><i class="bi bi-search"></i></button></div>
+      </form>
+
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-3 border-bottom">
+        <h1 class="mw-title m-0">Fuel Purchase List</h1>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button class="btn btn-mw btn-sm px-3" data-bs-toggle="modal" data-bs-target="#addModal"><i class="bi bi-receipt"></i> Add Fuel Purchase</button>
+          <input type="number" min="1" value="10" class="form-control mw-size ms-2" id="pageSize" aria-label="Jumlah baris">
+          <div class="mw-pager ms-2" id="pager"></div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table mw-table">
+          <thead><tr><th>Name</th><th>Group</th><th>Date Time</th><th class="text-center">Fuel</th><th class="text-end">Litre</th><th class="text-end">Nominal</th><th>Driver</th><th>SPBU</th><th class="text-end">Action</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="px-3 py-2 small" id="info"></div>
+    </div>
+  </main>
+
+  <!-- Add modal -->
+  <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <form class="modal-content" id="addForm" novalidate>
+        <div class="modal-header"><h2 class="modal-title fs-5" id="addTitle">Add Fuel Purchase</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body row g-3">
+          <div class="col-md-6"><label class="form-label" for="aName">Device / Kendaraan</label><input id="aName" class="form-control" list="devList" required><datalist id="devList"></datalist><div class="invalid-feedback">Wajib diisi.</div></div>
+          <div class="col-md-6"><label class="form-label" for="aGroup">Group</label><input id="aGroup" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label" for="aDate">Date Time</label><input id="aDate" type="datetime-local" class="form-control" required><div class="invalid-feedback">Wajib diisi.</div></div>
+          <div class="col-md-6"><label class="form-label" for="aFuel">Fuel</label><select id="aFuel" class="form-select"><option>PERTALITE</option><option>PERTAMAX</option><option>PERTAMAX TURBO</option><option>DEXLITE</option><option>SOLAR</option></select></div>
+          <div class="col-md-4"><label class="form-label" for="aPrice">Harga / liter</label><input id="aPrice" type="number" class="form-control" value="10000" min="1" required></div>
+          <div class="col-md-4"><label class="form-label" for="aLitre">Litre</label><input id="aLitre" type="number" step="0.01" min="0.01" class="form-control" required><div class="invalid-feedback">Isi jumlah liter.</div></div>
+          <div class="col-md-4"><label class="form-label" for="aNominal">Nominal (otomatis)</label><input id="aNominal" class="form-control" readonly></div>
+          <div class="col-md-6"><label class="form-label" for="aDriver">Driver</label><input id="aDriver" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label" for="aSpbu">SPBU</label><input id="aSpbu" class="form-control" required><div class="invalid-feedback">Wajib diisi.</div></div>
+          <div class="col-12"><label class="form-label" for="aAddr">Alamat SPBU</label><input id="aAddr" class="form-control"></div>
+          <div class="col-12"><label class="form-label" for="aStruk">Foto Struk</label><input id="aStruk" type="file" accept="image/*" class="form-control"><img id="aPreview" class="mt-2 rounded d-none" style="max-height:120px" alt="Preview struk"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button class="btn btn-mw" type="submit">Simpan</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Receipt modal -->
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header py-2"><h2 class="modal-title fs-6">Struk Pembelian</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body small" id="receiptBody"></div>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/fuel.js"></script>
+</body>
+</html>

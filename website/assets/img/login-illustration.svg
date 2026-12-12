@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" width="560" height="520">
+  <circle cx="290" cy="230" r="170" fill="#eceef2"/>
+  <circle cx="290" cy="230" r="190" fill="none" stroke="#e1e4ea" stroke-width="2"/>
+  <!-- phone list -->
+  <g transform="translate(20,40)">
+    <rect width="175" height="290" rx="10" fill="#fff" stroke="#e5e7eb"/>
+    <rect x="6" y="8" width="163" height="22" rx="3" fill="#1aa3ef"/>
+    <text x="30" y="23" font-family="Arial" font-size="9" fill="#fff">Multimedia Cakra Indonesia</text>
+    <g font-family="Arial" font-size="8" fill="#333">
+      <g transform="translate(10,60)"><circle cx="8" cy="8" r="8" fill="#22c55e"/><text x="22" y="10">B 2175 SIR</text><rect x="128" y="0" width="28" height="9" fill="#22c55e"/><text x="130" y="20" font-size="6">MOVING</text></g>
+      <g transform="translate(10,115)"><circle cx="8" cy="8" r="8" fill="#f59e0b"/><text x="22" y="10">B 2122 SZJ</text><rect x="128" y="0" width="28" height="9" fill="#f59e0b"/><text x="130" y="20" font-size="6">IDLING</text></g>
+      <g transform="translate(10,170)"><circle cx="8" cy="8" r="8" fill="#ef4444"/><text x="22" y="10">B 2014 SIR</text><rect x="128" y="0" width="28" height="9" fill="#ef4444"/><text x="128" y="20" font-size="6">STOPPED</text></g>
+      <g transform="translate(10,225)"><circle cx="8" cy="8" r="8" fill="#ef4444"/><text x="22" y="10">B 2018 SIR</text><rect x="128" y="0" width="28" height="9" fill="#ef4444"/><text x="128" y="20" font-size="6">STOPPED</text></g>
+    </g>
+  </g>
+  <!-- phone map -->
+  <g transform="translate(385,140)">
+    <rect width="165" height="270" rx="10" fill="#fff" stroke="#e5e7eb"/>
+    <rect x="8" y="8" width="149" height="235" fill="#cfe9f7"/>
+    <path d="M8 90 Q60 70 100 95 T157 85 V243 H8z" fill="#f4efe1"/>
+    <path d="M20 150 L150 120 M40 230 L120 100 M8 190 L157 200" stroke="#f6c544" stroke-width="2"/>
+    <g fill="#ef4444"><rect x="40" y="110" width="8" height="5"/><rect x="70" y="130" width="8" height="5"/><rect x="110" y="150" width="8" height="5"/><rect x="60" y="180" width="8" height="5"/><rect x="120" y="190" width="8" height="5"/><rect x="90" y="215" width="8" height="5"/></g>
+    <g fill="#22c55e"><rect x="80" y="100" width="8" height="5"/><rect x="50" y="160" width="8" height="5"/></g>
+  </g>
+  <!-- person -->
+  <g transform="translate(225,95)">
+    <ellipse cx="60" cy="40" rx="32" ry="36" fill="#e7b48f"/>
+    <path d="M28 30 Q30 0 62 2 Q95 4 94 34 Q80 18 60 22 Q40 18 28 30z" fill="#2b2b2b"/>
+    <rect x="50" y="70" width="20" height="18" fill="#e7b48f"/>
+    <path d="M10 95 Q60 75 110 95 L104 205 H16z" fill="#1e8fa3"/>
+    <path d="M10 95 Q30 150 16 205 H50 Q40 150 60 90z" fill="#2c3f99"/>
+    <rect x="22" y="205" width="78" height="20" fill="#222"/>
+    <path d="M24 225 L30 380 H58 L62 240 L66 380 H94 L98 225z" fill="#4a4a50"/>
+    <rect x="24" y="380" width="38" height="12" rx="5" fill="#6b4a33"/>
+    <rect x="62" y="380" width="38" height="12" rx="5" fill="#6b4a33"/>
+    <path d="M110 98 L130 160 L100 150" fill="none" stroke="#e7b48f" stroke-width="14" stroke-linecap="round"/>
+    <path d="M10 98 L-6 190" fill="none" stroke="#e7b48f" stroke-width="14" stroke-linecap="round"/>
+  </g>
+</svg>
